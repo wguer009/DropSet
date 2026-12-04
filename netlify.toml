@@ -1,0 +1,4 @@
+# Static site: no build step. The Smart Search NLP runs in the visitor's browser.
+[build]
+  publish = "site"
+  command = ""

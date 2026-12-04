@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DropSet: book a gym day pass anywhere you travel. Natural-language Smart Search over real gyms in Miami, Orlando and Daytona Beach.">
+<meta charset="utf-8">
+<title>DropSet — Never miss a session on the road (dark mode)</title>
+<script src="js/smart-search.js"></script>
+<script src="data/gyms.js"></script>
+<script src="assets/dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* latin-ext */
+@font-face {
+  font-family: 'Bebas Neue';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/bebasneue/v16/JTUSjIg69CK48gW7PXoo9WdhyyTh89ZNpQ.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bebas Neue';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/2143ebcb-439e-458f-ad48-45fe33dac685.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("assets/aa349322-f36d-462d-91c4-18b5871cae99.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("assets/6240dc53-4aa6-4a66-b253-10c66096275a.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("assets/1d76fdab-c4b0-489f-86f2-7547e91d2dac.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("assets/79bf0897-d3e5-4274-80a4-10911a7ecc75.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("assets/051de059-4384-454f-8b6d-686e7f805417.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("assets/7b394144-05c9-491e-b3a3-2704826b08b9.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("assets/1862cee6-c4aa-45ef-b8b1-e66580cffb59.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/aa349322-f36d-462d-91c4-18b5871cae99.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/6240dc53-4aa6-4a66-b253-10c66096275a.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/1d76fdab-c4b0-489f-86f2-7547e91d2dac.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/79bf0897-d3e5-4274-80a4-10911a7ecc75.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/051de059-4384-454f-8b6d-686e7f805417.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/7b394144-05c9-491e-b3a3-2704826b08b9.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/1862cee6-c4aa-45ef-b8b1-e66580cffb59.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/aa349322-f36d-462d-91c4-18b5871cae99.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/6240dc53-4aa6-4a66-b253-10c66096275a.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/1d76fdab-c4b0-489f-86f2-7547e91d2dac.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/79bf0897-d3e5-4274-80a4-10911a7ecc75.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/051de059-4384-454f-8b6d-686e7f805417.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/7b394144-05c9-491e-b3a3-2704826b08b9.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/1862cee6-c4aa-45ef-b8b1-e66580cffb59.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/aa349322-f36d-462d-91c4-18b5871cae99.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/6240dc53-4aa6-4a66-b253-10c66096275a.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/1d76fdab-c4b0-489f-86f2-7547e91d2dac.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/79bf0897-d3e5-4274-80a4-10911a7ecc75.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/051de059-4384-454f-8b6d-686e7f805417.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/7b394144-05c9-491e-b3a3-2704826b08b9.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/1862cee6-c4aa-45ef-b8b1-e66580cffb59.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/aa349322-f36d-462d-91c4-18b5871cae99.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/6240dc53-4aa6-4a66-b253-10c66096275a.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/1d76fdab-c4b0-489f-86f2-7547e91d2dac.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/79bf0897-d3e5-4274-80a4-10911a7ecc75.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/051de059-4384-454f-8b6d-686e7f805417.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/7b394144-05c9-491e-b3a3-2704826b08b9.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/1862cee6-c4aa-45ef-b8b1-e66580cffb59.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+body{margin:0;background:#111827}
+:root{color-scheme:dark}
+input::placeholder{color:#94A3B8}
+a{color:#F1F5F9}a:hover{color:#2DD4BF}
+input,button{font-family:inherit}
+input[type=range]{accent-color:#FF7A1F}
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+*:focus-visible{outline:3px solid #0EA5E9;outline-offset:2px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+<style id="dropset-mobile">
+@media (max-width: 640px) {
+  h1 { font-size: 58px !important; }
+  h2 { font-size: clamp(34px, 10vw, 44px) !important; line-height: 1.02 !important; }
+  header nav > div:nth-of-type(1) { display: none !important; }   /* section links: CTA + theme toggle stay */
+  header nav { flex-wrap: nowrap !important; padding: 10px 16px !important; }
+  section > div { padding-left: 16px !important; padding-right: 16px !important; }
+}
+</style>
+</helmet>
+<div style="width: 100%; font-family: Inter, sans-serif; color: #F1F5F9; background: #111827">
+
+<!-- 1. NAV -->
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(11,17,32,0.92); border-bottom: 1px solid #334155; backdrop-filter: blur(8px)">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<svg width="30" height="30" sc-camel-view-box="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4D1A"></stop><stop offset="0.42" stop-color="#FFB020"></stop><stop offset="0.6" stop-color="#C6F432"></stop><stop offset="1" stop-color="#0EA5E9"></stop></linearGradient></defs><circle cx="16" cy="16" r="14" fill="url(#lg1)"></circle><circle cx="16" cy="16" r="8" fill="#111827"></circle><circle cx="16" cy="16" r="3" fill="#FFFFFF"></circle></svg>
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 32px; line-height: 1; letter-spacing: 0.02em; background: linear-gradient(135deg, #FF4D1A 0%, #FF7A1F 30%, #0EA5E9 100%); -webkit-background-clip: text; background-clip: text; color: transparent">DropSet</span>
+</a>
+<div style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
+<a href="#how" style="font-size: 15px; font-weight: 500; text-decoration: none">How it works</a>
+<a href="#smart-search" style="font-size: 15px; font-weight: 500; text-decoration: none">Find a gym</a>
+<a href="#pricing" style="font-size: 15px; font-weight: 500; text-decoration: none">Pricing</a>
+<a href="#faq" style="font-size: 15px; font-weight: 500; text-decoration: none">FAQ</a>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="index.html" aria-label="Switch to light mode" style="width: 44px; height: 44px; border-radius: 9999px; border: 1px solid #475569; background: #1F2937; display: flex; align-items: center; justify-content: center; box-sizing: border-box">
+<svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+</a>
+<a href="#smart-search" style="display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 9999px; background: linear-gradient(135deg, #FF4D1A 0%, #FF7A1F 22%, #FFB020 42%, #C6F432 60%, #2DD4BF 80%, #0EA5E9 100%); color: #111827; font-weight: 700; font-size: 15px; text-decoration: none">Find a gym now</a>
+</div>
+</nav>
+</header>
+
+<!-- 2. HERO -->
+<section id="top" style="background: #0B1120; color: #FFFFFF; overflow: hidden">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2DD4BF">Gym day passes for traveling lifters</p>
+<h1 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 96px; line-height: 0.95; letter-spacing: 0.01em">Never miss a session <span style="background: linear-gradient(90deg, #FF4D1A 0%, #FFB020 40%, #C6F432 65%, #2DD4BF 85%, #0EA5E9 100%); -webkit-background-clip: text; background-clip: text; color: transparent">on the road.</span></h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #CBD5E1; max-width: 560px">Tell DropSet where you are and what you need. We'll show real gyms nearby with real day-pass prices, and book your pass in one tap. No memberships. No sales pitch.</p>
+
+<form style="margin: 8px 0 0; display: flex; flex-direction: column; gap: 12px" sc-camel-on-submit="{{ onSubmit }}">
+<label for="hero-q" style="font-size: 13px; font-weight: 600; color: #E2E8F0">Where are you, and what do you need?</label>
+<div style="padding: 2px; border-radius: 18px; background: linear-gradient(135deg, #FF4D1A 0%, #FF7A1F 22%, #FFB020 42%, #C6F432 60%, #2DD4BF 80%, #0EA5E9 100%)">
+<div style="display: flex; gap: 8px; align-items: center; background: #1F2937; border-radius: 16px; padding: 8px 8px 8px 18px; flex-wrap: wrap">
+<svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input id="hero-q" type="text" value="{{ query }}" sc-camel-on-change="{{ onQuery }}" placeholder="{{ placeholder }}" style="flex: 1 1 260px; min-width: 0; height: 48px; border: 0; outline: none; font-size: 17px; color: #F1F5F9; background: transparent">
+<a href="#smart-search" style="display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 12px; background: #2DD4BF; color: #111827; font-weight: 700; font-size: 16px; text-decoration: none">Find a gym now</a>
+</div>
+</div>
+</form>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center" aria-live="polite">
+<span style="font-size: 13px; font-weight: 600; color: #94A3B8">We understood:</span>
+<sc-for list="{{ chips }}" as="chip" hint-placeholder-count="4">
+<span style="display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 9999px; background: #1E293B; border: 1px solid #334155; font-size: 13px; color: #F1F5F9"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2DD4BF">{{ chip.type }}</span>{{ chip.value }}</span>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+<a href="#how" style="color: #2DD4BF; font-weight: 600; font-size: 15px">See how it works →</a>
+<p style="margin: 0; font-size: 13px; color: #94A3B8">Free to search · Pay only when you book · Cancel the membership anytime</p>
+</div>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0; position: relative; height: 600px">
+<div role="img" aria-label="Photo placeholder: a lifter chalking up at a barbell in an unfamiliar gym, suitcase by the wall" style="position: absolute; inset: 0 60px 40px 0; border-radius: 28px; background: repeating-linear-gradient(135deg, #1F2937 0 14px, #243042 14px 28px); border: 1px solid #334155; display: flex; align-items: flex-end; padding: 24px; box-sizing: border-box">
+<p style="margin: 0; font-size: 13px; color: #94A3B8; max-width: 220px">Photo: lifter chalking up at a barbell, suitcase by the wall</p>
+</div>
+<div style="position: absolute; right: 0; bottom: 0; width: 280px; height: 540px; border-radius: 44px; background: #000000; padding: 10px; box-sizing: border-box; box-shadow: 0 30px 80px rgba(0,0,0,0.55)">
+<div style="width: 100%; height: 100%; border-radius: 34px; background: #0F172A; padding: 28px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4ADE80">Pass booked</p>
+<div style="padding: 2px; border-radius: 20px; background: linear-gradient(135deg, #FF4D1A 0%, #FF7A1F 22%, #FFB020 42%, #C6F432 60%, #2DD4BF 80%, #0EA5E9 100%)">
+<div style="border-radius: 18px; background: #0B1120; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: #FFFFFF">DropSet Day Pass</span>
+<span style="font-size: 11px; color: #94A3B8">#DS-0418</span>
+</div>
+<p style="margin: 0; font-size: 17px; font-weight: 700; color: #FFFFFF">Iron Harbor Barbell</p>
+<p style="margin: 0; font-size: 13px; color: #CBD5E1">Wed · 6:00 AM · Orlando</p>
+<div role="img" aria-label="QR code placeholder" style="align-self: center; width: 132px; height: 132px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><div style="width: 104px; height: 104px; background: repeating-linear-gradient(90deg, #111827 0 8px, transparent 8px 16px), repeating-linear-gradient(0deg, #111827 0 8px, #FFFFFF 8px 16px); background-blend-mode: difference; opacity: 0.9"></div></div>
+<p style="margin: 0; text-align: center; font-size: 12px; color: #CBD5E1">Show this at the front desk</p>
+</div>
+</div>
+<p style="margin: 0; font-size: 12px; color: #94A3B8; text-align: center">Racks are in the back · Chalk allowed</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 3. PROBLEM -->
+<section style="background: #0F172A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2DD4BF">The problem</p>
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 64px; line-height: 1">Sound familiar?</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<div style="background: #1F2937; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px; border: 1px solid #334155">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 56px; line-height: 1; color: #FF4D1A">25 LB</span>
+<p style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.4">The hotel “fitness center” tops out at 25 lb.</p>
+</div>
+<div style="background: #1F2937; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px; border: 1px solid #334155">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 56px; line-height: 1; color: #FF4D1A">40 MIN</span>
+<p style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.4">Forty minutes of gym websites that say “call for pricing.”</p>
+</div>
+<div style="background: #1F2937; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px; border: 1px solid #334155">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 56px; line-height: 1; color: #FF4D1A">12 MO</span>
+<p style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.4">“We don't do day passes… but about our 12-month plan.”</p>
+</div>
+</div>
+<p style="margin: 0; font-size: 22px; font-weight: 500; color: #CBD5E1; max-width: 760px">Two weeks on the road turns into two months off. You've seen it happen.</p>
+</div>
+</section>
+
+<!-- 4. BENEFITS -->
+<section>
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2DD4BF">Why DropSet</p>
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 64px; line-height: 1">Your routine travels with you</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="width: 52px; height: 52px; border-radius: 14px; background: rgba(255,122,31,0.16); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" sc-camel-view-box="0 0 24 24" fill="none" stroke="#FF7A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg></div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Real prices, upfront</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #94A3B8">See the day-pass price before you go. No surprises at the desk.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="width: 52px; height: 52px; border-radius: 14px; background: rgba(45,212,191,0.15); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" sc-camel-view-box="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12h20"></path><rect x="4" y="7" width="3" height="10" rx="1"></rect><rect x="17" y="7" width="3" height="10" rx="1"></rect><path d="M1 10v4M23 10v4"></path></svg></div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">The right equipment</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #94A3B8">Filter by squat racks, platforms, free weights, sauna and showers.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="width: 52px; height: 52px; border-radius: 14px; background: rgba(255,122,31,0.16); display: flex; align-items: center; justify-content: center"><svg width="26" height="26" sc-camel-view-box="0 0 24 24" fill="none" stroke="#FF7A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M10 18h4"></path><path d="M9 9l2 2 4-4"></path></svg></div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">Book in one tap</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #94A3B8">Your pass lives on your phone. Show it and lift.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="width: 52px; height: 52px; border-radius: 14px; background: #0B2E2B; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" sc-camel-view-box="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path><path d="M9 14l6 0"></path><path d="M4 4l16 16"></path></svg></div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 700">No contracts, ever</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #94A3B8">Pay per visit, or save with the Traveler membership.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 5. HOW IT WORKS -->
+<section id="how" style="background: #0F172A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2DD4BF">How it works</p>
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 64px; line-height: 1">From “where can I lift?” to a pass in under a minute</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+<div style="background: #1F2937; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; border: 1px solid #334155">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 0.9; color: #FF7A1F">01</span>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Say what you need</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #94A3B8">Type it like you'd text a friend: “near my hotel, need a rack, 6 AM.”</p>
+<div style="background: #172033; border: 1px solid #334155; border-radius: 12px; padding: 12px 14px; font-size: 14px; color: #CBD5E1">Miami Beach, sauna and showers, 6am tomorrow</div>
+</div>
+<div style="background: #1F2937; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; border: 1px solid #334155">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 0.9; color: #FF7A1F">02</span>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Pick your gym</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #94A3B8">Compare price, distance, hours and equipment side by side.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="padding: 6px 12px; border-radius: 9999px; background: rgba(74,222,128,0.14); color: #4ADE80; font-size: 13px; font-weight: 600">Day pass $18</span><span style="padding: 6px 12px; border-radius: 9999px; background: #0F172A; color: #CBD5E1; font-size: 13px; font-weight: 600">2.1 mi</span><span style="padding: 6px 12px; border-radius: 9999px; background: #0F172A; color: #CBD5E1; font-size: 13px; font-weight: 600">Squat racks</span></div>
+</div>
+<div style="background: #1F2937; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; border: 1px solid #334155">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 0.9; color: #FF7A1F">03</span>
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Show your pass</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #94A3B8">Walk in, scan, train. No tour, no pitch, no paperwork.</p>
+<div style="display: flex; align-items: center; gap: 10px; background: rgba(74,222,128,0.10); border: 1px solid #166534; border-radius: 12px; padding: 12px 14px; font-size: 14px; color: #4ADE80; font-weight: 600"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Pass scanned · enjoy your session</div>
+</div>
+</div>
+<div role="img" aria-label="Demo video placeholder, 60 seconds" style="border-radius: 24px; background: #0B1120; min-height: 360px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px; padding: 32px; box-sizing: border-box">
+<div style="width: 76px; height: 76px; border-radius: 9999px; background: linear-gradient(135deg, #FF4D1A 0%, #FFB020 42%, #C6F432 60%, #0EA5E9 100%); display: flex; align-items: center; justify-content: center"><svg width="28" height="28" sc-camel-view-box="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#111827"></path></svg></div>
+<p style="margin: 0; color: #FFFFFF; font-size: 20px; font-weight: 600; text-align: center">“Meet Marcus. Third trip this month…”</p>
+<p style="margin: 0; color: #94A3B8; font-size: 14px">60-second demo · captions on</p>
+</div>
+</div>
+</section>
+
+<!-- 6. SMART SEARCH (NLP) -->
+<section id="smart-search">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 820px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2DD4BF">Just tell us what you need</p>
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 64px; line-height: 1">Smart Search — powered by natural language processing</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #94A3B8">Type a sentence. DropSet pulls out the place, equipment, budget and time, right in your browser, and ranks gyms that fit.</p>
+</div>
+
+<form style="margin: 0; display: flex; flex-direction: column; gap: 10px" sc-camel-on-submit="{{ onSubmit }}">
+<label for="demo-q" style="font-size: 14px; font-weight: 600">Your search</label>
+<div style="padding: 2px; border-radius: 18px; background: linear-gradient(135deg, #FF4D1A 0%, #FF7A1F 22%, #FFB020 42%, #C6F432 60%, #2DD4BF 80%, #0EA5E9 100%)">
+<div style="display: flex; gap: 8px; align-items: center; background: #1F2937; border-radius: 16px; padding: 8px 8px 8px 18px; flex-wrap: wrap">
+<input id="demo-q" type="text" value="{{ query }}" sc-camel-on-change="{{ onQuery }}" placeholder="{{ placeholder }}" style="flex: 1 1 300px; min-width: 0; height: 52px; border: 0; outline: none; font-size: 18px; color: #F1F5F9; background: transparent">
+<button type="submit" style="height: 52px; padding: 0 26px; border: 0; border-radius: 12px; background: #2DD4BF; color: #111827; font-weight: 700; font-size: 16px; cursor: pointer">Search gyms</button>
+</div>
+</div>
+</form>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center" aria-live="polite">
+<span style="font-size: 14px; font-weight: 600; color: #94A3B8">We understood:</span>
+<sc-if value="{{ noChips }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #94A3B8">nothing yet. Try a city, an amenity, a price or a time.</span></sc-if>
+<sc-for list="{{ chips }}" as="chip" hint-placeholder-count="4">
+<span style="display: inline-flex; gap: 6px; align-items: center; padding: 7px 12px; border-radius: 9999px; background: #0B2E2B; border: 1px solid #115E59; font-size: 14px; color: #99F6E4"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2DD4BF">{{ chip.type }}</span>{{ chip.value }}</span>
+</sc-for>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<p style="margin: 0; font-size: 15px; font-weight: 600">{{ resultLabel }}</p>
+<p style="margin: 0; font-size: 12px; color: #94A3B8">Real gyms from OpenStreetMap · prices and amenities extracted by NLP from each gym’s own website</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px" aria-live="polite">
+<sc-for list="{{ results }}" as="g" hint-placeholder-count="3">
+<article style="border: 1px solid #334155; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px; background: #1F2937; box-shadow: 0 1px 2px rgba(15,23,42,0.06)">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<h3 style="margin: 0; font-size: 19px; font-weight: 700">{{ g.name }}</h3>
+<p style="margin: 0; font-size: 14px; color: #94A3B8">{{ g.area }} · {{ g.dist }} mi</p>
+</div>
+<span style="{{ g.statusStyle }}">{{ g.status }}</span>
+</div>
+<p style="margin: 0; font-size: 14px; color: #CBD5E1">{{ g.hours }}</p>
+<span style="{{ g.priceStyle }}">{{ g.priceLabel }}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ g.tags }}" as="t" hint-placeholder-count="3"><span style="padding: 5px 10px; border-radius: 8px; background: #0F172A; font-size: 13px; color: #CBD5E1; font-weight: 500">{{ t }}</span></sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #CBD5E1; background: #172033; border-radius: 10px; padding: 10px 12px"><strong>Why this match:</strong> {{ g.why }}</p>
+<p style="margin: 0; font-size: 13px; color: #94A3B8; font-style: italic">From the gym's own website (NLTK key phrases): {{ g.quote }}</p>
+<div style="display: flex; gap: 10px; margin-top: auto">
+<button type="button" sc-camel-on-click="{{ g.book }}" style="flex: 1; height: 48px; border: 0; border-radius: 12px; background: linear-gradient(135deg, #FF4D1A 0%, #FF7A1F 22%, #FFB020 42%, #C6F432 60%, #2DD4BF 80%, #0EA5E9 100%); color: #111827; font-weight: 700; font-size: 15px; cursor: pointer">Book pass</button>
+<a href="{{ g.directions }}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 18px; border-radius: 12px; border: 1px solid #475569; font-weight: 600; font-size: 15px; text-decoration: none">Directions</a>
+</div>
+</article>
+</sc-for>
+</div>
+
+<details style="border: 1px solid #334155; border-radius: 16px; padding: 18px 22px; background: #172033">
+<summary style="font-size: 16px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 28px">How this works <span aria-hidden="true" style="color: #94A3B8">+</span></summary>
+<ol style="margin: 14px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.6; color: #CBD5E1">
+<li><strong>Tokenize:</strong> your sentence is lower-cased and split into words and phrases.</li>
+<li><strong>Match synonyms:</strong> “rack”, “squat rack” and “power rack” all map to the same amenity.</li>
+<li><strong>Extract entities:</strong> places, prices (“under $25”), times (“6am”) and stay length (“3 days”).</li>
+<li><strong>Rank:</strong> gyms score higher for each matched amenity, fitting your budget, and being closer.</li>
+</ol>
+</details>
+</div>
+</section>
+
+<!-- 7. SOCIAL PROOF -->
+<section style="background: #0F172A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2DD4BF">From the road</p>
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 64px; line-height: 1">Streaks that survive the trip</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<figure style="margin: 0; background: #1F2937; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; border: 1px dashed #94A3B8">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FCD34D; background: rgba(252,211,77,0.14); padding: 4px 8px; border-radius: 6px">Example testimonial · placeholder</span>
+<blockquote style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 500">“Five sessions in five days on a work trip. First time that's ever happened.”</blockquote>
+<figcaption style="font-size: 14px; color: #94A3B8">[First name] · Orlando · ★★★★★</figcaption>
+</figure>
+<figure style="margin: 0; background: #1F2937; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; border: 1px dashed #94A3B8">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FCD34D; background: rgba(252,211,77,0.14); padding: 4px 8px; border-radius: 6px">Example testimonial · placeholder</span>
+<blockquote style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 500">“I plan the gym the way I plan the flight now. It's just part of the trip.”</blockquote>
+<figcaption style="font-size: 14px; color: #94A3B8">[First name] · Miami · ★★★★★</figcaption>
+</figure>
+<figure style="margin: 0; background: #1F2937; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; border: 1px dashed #94A3B8">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FCD34D; background: rgba(252,211,77,0.14); padding: 4px 8px; border-radius: 6px">Example testimonial · placeholder</span>
+<blockquote style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 500">“Found a barbell club two miles from the beach. The price was right there on the card.”</blockquote>
+<figcaption style="font-size: 14px; color: #94A3B8">[First name] · Daytona Beach · ★★★★★</figcaption>
+</figure>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: center; padding: 20px; border-radius: 16px; background: rgba(45,212,191,0.12); border: 1px solid #115E59; font-size: 15px; font-weight: 600; color: #99F6E4">
+<span>Real gym data</span><span aria-hidden="true" style="color: #94A3B8">·</span><span>Prices pulled from gyms' own sites</span><span aria-hidden="true" style="color: #94A3B8">·</span><span>No hidden fees</span>
+</div>
+</div>
+</section>
+
+<!-- 8. MID CTA -->
+<section style="background: linear-gradient(135deg, #FF4D1A 0%, #FF7A1F 22%, #FFB020 42%, #C6F432 60%, #2DD4BF 80%, #0EA5E9 100%)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 64px; line-height: 1; color: #111827; flex: 1 1 520px">Your next session is one search away.</h2>
+<a href="#smart-search" style="display: inline-flex; align-items: center; height: 60px; padding: 0 32px; border-radius: 9999px; background: #0B1120; color: #FFFFFF; font-weight: 700; font-size: 18px; text-decoration: none">Find a gym now</a>
+</div>
+</section>
+
+<!-- 10 + 9. OFFER + PRICING -->
+<section id="pricing">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 18px; border-radius: 9999px; background: #1F2937; border: 1px solid #334155; color: #FFFFFF; font-size: 15px; font-weight: 600; align-self: center; text-align: center">
+<span style="width: 8px; height: 8px; border-radius: 9999px; background: #FF7A1F; flex: none"></span>Launch offer: your first booking fee is on us.
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2DD4BF">Pricing</p>
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 64px; line-height: 1">Pay per pass, or travel more and save</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 920px; width: 100%; margin: 0 auto">
+<div style="border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 18px; background: #1F2937; border: 1px solid #334155">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Pay as you go</h3>
+<p style="margin: 0; display: flex; align-items: baseline; gap: 6px"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 1">$0</span><span style="font-size: 16px; color: #94A3B8">/ month</span></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #CBD5E1">Gym's day-pass price <strong>+ $2.99 booking fee</strong> per pass.</p>
+<p style="margin: 0; font-size: 15px; color: #94A3B8">Perfect for the occasional trip.</p>
+<a href="#smart-search" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; border: 2px solid #F1F5F9; font-weight: 700; font-size: 16px; text-decoration: none">Find a gym now</a>
+</div>
+<div style="padding: 3px; border-radius: 26px; background: linear-gradient(135deg, #FF4D1A 0%, #FF7A1F 22%, #FFB020 42%, #C6F432 60%, #2DD4BF 80%, #0EA5E9 100%)">
+<div style="height: 100%; box-sizing: border-box; border-radius: 23px; padding: 30px; display: flex; flex-direction: column; gap: 18px; background: #0B1120; color: #FFFFFF">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Traveler membership</h3>
+<span style="font-size: 12px; font-weight: 700; color: #111827; background: #2DD4BF; padding: 5px 10px; border-radius: 9999px">Best for frequent travelers</span>
+</div>
+<p style="margin: 0; display: flex; align-items: baseline; gap: 6px"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 1">$9.99</span><span style="font-size: 16px; color: #CBD5E1">/ month</span></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #E2E8F0"><strong style="color: #FFFFFF">No booking fees + 15% off every pass.</strong></p>
+<p style="margin: 0; font-size: 15px; color: #CBD5E1">Cancel anytime, in two taps.</p>
+<a href="#smart-search" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: linear-gradient(135deg, #FF4D1A 0%, #FF7A1F 22%, #FFB020 42%, #C6F432 60%, #2DD4BF 80%, #0EA5E9 100%); color: #111827; font-weight: 700; font-size: 16px; text-decoration: none">Start Traveler</a>
+</div>
+</div>
+</div>
+
+<!-- Cost calculator -->
+<div style="max-width: 920px; width: 100%; margin: 0 auto; box-sizing: border-box; border-radius: 24px; background: #0F172A; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">Which plan is cheaper for you?</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="calc-passes" style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>Passes per month</span><span>{{ passes }}</span></label>
+<input id="calc-passes" type="range" min="1" max="20" step="1" value="{{ passes }}" sc-camel-on-change="{{ onPasses }}" style="width: 100%; height: 28px">
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="calc-price" style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>Average pass price</span><span>${{ avg }}</span></label>
+<input id="calc-price" type="range" min="10" max="40" step="1" value="{{ avg }}" sc-camel-on-change="{{ onAvg }}" style="width: 100%; height: 28px">
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px" aria-live="polite">
+<div style="{{ paygBox }}">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #94A3B8">Pay as you go</p>
+<p style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-size: 48px; line-height: 1">{{ paygCost }}<span style="font-family: Inter, sans-serif; font-size: 14px; color: #94A3B8"> / mo</span></p>
+</div>
+<div style="{{ travBox }}">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #94A3B8">Traveler membership</p>
+<p style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-size: 48px; line-height: 1">{{ travCost }}<span style="font-family: Inter, sans-serif; font-size: 14px; color: #94A3B8"> / mo</span></p>
+</div>
+</div>
+<p style="margin: 0; font-size: 16px; font-weight: 600; color: #2DD4BF">{{ verdict }}</p>
+</div>
+</div>
+</section>
+
+<!-- 11. FAQ -->
+<section id="faq" style="background: #0F172A">
+<div style="max-width: 860px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 64px; line-height: 1; text-align: center">Questions lifters ask</h2>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<details style="background: #1F2937; border-radius: 16px; padding: 20px 24px; border: 1px solid #334155" open="">
+<summary style="font-size: 17px; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; min-height: 28px">Do I need a membership at the gym? <span aria-hidden="true" style="color: #94A3B8">+</span></summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #CBD5E1">No. A DropSet pass is a day pass; you just show it at the front desk.</p>
+</details>
+<details style="background: #1F2937; border-radius: 16px; padding: 20px 24px; border: 1px solid #334155">
+<summary style="font-size: 17px; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; min-height: 28px">What if the gym doesn't list a price? <span aria-hidden="true" style="color: #94A3B8">+</span></summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #CBD5E1">We show “Price not listed — call ahead” instead of guessing.</p>
+</details>
+<details style="background: #1F2937; border-radius: 16px; padding: 20px 24px; border: 1px solid #334155">
+<summary style="font-size: 17px; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; min-height: 28px">Can I cancel the Traveler membership? <span aria-hidden="true" style="color: #94A3B8">+</span></summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #CBD5E1">Anytime, in two taps. No fees.</p>
+</details>
+<details style="background: #1F2937; border-radius: 16px; padding: 20px 24px; border: 1px solid #334155">
+<summary style="font-size: 17px; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; min-height: 28px">Which cities? <span aria-hidden="true" style="color: #94A3B8">+</span></summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #CBD5E1">Launching in Miami, Orlando and Daytona Beach, with more coming.</p>
+</details>
+<details style="background: #1F2937; border-radius: 16px; padding: 20px 24px; border: 1px solid #334155">
+<summary style="font-size: 17px; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; min-height: 28px">Is my search private? <span aria-hidden="true" style="color: #94A3B8">+</span></summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #CBD5E1">The Smart Search runs in your browser.</p>
+</details>
+</div>
+</div>
+</section>
+
+<!-- 12. FOOTER -->
+<footer style="background: #0B1120; color: #CBD5E1">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 36px; line-height: 1; background: linear-gradient(135deg, #FF4D1A 0%, #FFB020 40%, #C6F432 65%, #0EA5E9 100%); -webkit-background-clip: text; background-clip: text; color: transparent">DropSet</span>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<a href="#how" style="color: #E2E8F0; font-size: 15px; text-decoration: none">How it works</a>
+<a href="#pricing" style="color: #E2E8F0; font-size: 15px; text-decoration: none">Pricing</a>
+<a href="#faq" style="color: #E2E8F0; font-size: 15px; text-decoration: none">FAQ</a>
+<a href="#top" style="color: #E2E8F0; font-size: 15px; text-decoration: none">Contact</a>
+<a href="#top" style="color: #E2E8F0; font-size: 15px; text-decoration: none">Privacy</a>
+</div>
+<div style="display: flex; gap: 10px">
+<a href="#top" aria-label="Instagram" style="width: 44px; height: 44px; border-radius: 9999px; border: 1px solid #334155; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="#2DD4BF"></circle></svg></a>
+<a href="#top" aria-label="TikTok" style="width: 44px; height: 44px; border-radius: 9999px; border: 1px solid #334155; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"></path><path d="M14 3c.5 2.5 2.5 4.5 5 5"></path></svg></a>
+<a href="#top" aria-label="YouTube" style="width: 44px; height: 44px; border-radius: 9999px; border: 1px solid #334155; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path d="M10 9.5v5l4.5-2.5z" fill="#2DD4BF"></path></svg></a>
+</div>
+</div>
+<div style="border-top: 1px solid #1F2937; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #94A3B8">
+<span>Gym listings © OpenStreetMap contributors.</span>
+<span>Built for CAI2300C Introduction to NLP</span>
+</div>
+</div>
+</footer>
+
+<!-- BOOKING SHEET + DAY PASS (prototype) -->
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Book a day pass" style="position: fixed; inset: 0; z-index: 50; background: rgba(15,23,42,0.66); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
+<div style="width: 100%; max-width: 520px; max-height: 100%; overflow-y: auto; box-sizing: border-box; background: #1F2937; color: #F1F5F9; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 30px 80px rgba(0,0,0,0.4)">
+<sc-if value="{{ showSheet }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 40px; line-height: 1">Book a day pass</h2>
+<p style="margin: 0; font-size: 16px; font-weight: 700">{{ bk.name }}</p>
+<p style="margin: 0; font-size: 14px; color: #94A3B8">{{ bk.area }} · {{ bk.dist }} mi · <span style="color: #2DD4BF; font-weight: 700">{{ bk.priceLabel }}</span></p>
+</div>
+<button type="button" aria-label="Close" sc-camel-on-click="{{ close }}" style="flex: none; width: 44px; height: 44px; border-radius: 9999px; border: 1px solid #475569; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#F1F5F9" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="padding: 0; margin-bottom: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FF7A1F">Date</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ dates }}" as="d" hint-placeholder-count="3"><button type="button" aria-pressed="{{ d.on }}" sc-camel-on-click="{{ d.pick }}" style="{{ d.style }}">{{ d.label }}</button></sc-for>
+</div>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="padding: 0; margin-bottom: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FF7A1F">Time</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ times }}" as="d" hint-placeholder-count="4"><button type="button" aria-pressed="{{ d.on }}" sc-camel-on-click="{{ d.pick }}" style="{{ d.style }}">{{ d.label }}</button></sc-for>
+</div>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="padding: 0; margin-bottom: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FF7A1F">Plan</legend>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ plans }}" as="pl" hint-placeholder-count="2"><button type="button" aria-pressed="{{ pl.on }}" sc-camel-on-click="{{ pl.pick }}" style="{{ pl.style }}"><span style="display: block; font-size: 15px; font-weight: 700">{{ pl.title }}</span><span style="display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; opacity: 0.85">{{ pl.detail }}</span></button></sc-for>
+</div>
+</fieldset>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 16px; border-radius: 14px; background: #111827">
+<span style="font-size: 15px; font-weight: 600">Total today</span>
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 34px; line-height: 1">{{ total }}</span>
+</div>
+<button type="button" sc-camel-on-click="{{ confirm }}" style="height: 56px; border: 0; border-radius: 14px; background: linear-gradient(135deg, #FF4D1A 0%, #FF7A1F 22%, #FFB020 42%, #C6F432 60%, #2DD4BF 80%, #0EA5E9 100%); color: #111827; font-weight: 700; font-size: 17px; cursor: pointer">Confirm booking</button>
+<p style="margin: 0; font-size: 12px; color: #94A3B8; text-align: center">Prototype: no payment is collected.</p>
+</sc-if>
+<sc-if value="{{ showPass }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: #4ADE80"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Pass booked. Go lift.</p>
+<button type="button" aria-label="Close" sc-camel-on-click="{{ close }}" style="flex: none; width: 44px; height: 44px; border-radius: 9999px; border: 1px solid #475569; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#F1F5F9" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="padding: 3px; border-radius: 24px; background: linear-gradient(135deg, #FF4D1A 0%, #FF7A1F 22%, #FFB020 42%, #C6F432 60%, #2DD4BF 80%, #0EA5E9 100%)">
+<div style="border-radius: 21px; background: #111827; color: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; line-height: 1">DropSet Day Pass</span>
+<span style="font-size: 12px; font-weight: 600; color: #FF7A1F">{{ passId }}</span>
+</div>
+<div><p style="margin: 0; font-size: 20px; font-weight: 700">{{ bk.name }}</p><p style="margin: 4px 0 0; font-size: 14px; color: #CBD5E1">{{ bk.area }}, {{ bk.city }}</p></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div><p style="margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2DD4BF">Date</p><p style="margin: 2px 0 0; font-size: 15px; font-weight: 600">{{ bDate }}</p></div>
+<div><p style="margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2DD4BF">Time</p><p style="margin: 2px 0 0; font-size: 15px; font-weight: 600">{{ bTime }}</p></div>
+<div><p style="margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2DD4BF">Paid</p><p style="margin: 2px 0 0; font-size: 15px; font-weight: 600">{{ total }}</p></div>
+</div>
+<div role="img" aria-label="QR code placeholder" style="align-self: center; width: 168px; height: 168px; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><div style="width: 136px; height: 136px; background: repeating-linear-gradient(90deg, #111827 0 8px, transparent 8px 16px), repeating-linear-gradient(0deg, #111827 0 8px, #FFFFFF 8px 16px); background-blend-mode: difference"></div></div>
+<p style="margin: 0; text-align: center; font-size: 14px; font-weight: 600; color: #E2E8F0">Show this at the front desk</p>
+</div>
+</div>
+<button type="button" sc-camel-on-click="{{ close }}" style="height: 52px; border: 0; border-radius: 14px; background: #2DD4BF; color: #111827; font-weight: 700; font-size: 16px; cursor: pointer">Done</button>
+<p style="margin: 0; font-size: 12px; color: #94A3B8; text-align: center">Prototype: no payment was collected.</p>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:6900}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { query: 'near the Orlando convention center, need a squat rack, under $25, 6am', passes: 4, avg: 20, ph: 0, step: null, bookGym: null, bDate: 'Tomorrow', bTime: '6:00 AM', bPlan: 'payg' };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ ph: (this.state.ph + 1) % 3 }), 3000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  legacyParse(q) {
+    const s = (q || '').toLowerCase();
+    const out = { city: null, landmark: null, amen: [], budget: null, time: null, days: null };
+    if (/orlando|convention center|international drive/.test(s)) out.city = 'Orlando';
+    else if (/miami/.test(s)) out.city = 'Miami';
+    else if (/daytona/.test(s)) out.city = 'Daytona Beach';
+    const lm = s.match(/near (?:the |my )?([a-z ]+?)(?:,|$)/);
+    if (lm) out.landmark = lm[1].trim();
+    const AM = [
+      ['squat rack', /squat rack|power rack|\brack/],
+      ['platform', /platform|deadlift/],
+      ['sauna', /sauna/],
+      ['showers', /shower/],
+      ['dumbbells', /dumbbell|free weight/],
+      ['powerlifting', /powerlift/],
+      ['chalk', /chalk/]
+    ];
+    AM.forEach(([k, re]) => { if (re.test(s)) out.amen.push(k); });
+    const b = s.match(/\$\s?(\d+)/);
+    if (b) out.budget = +b[1];
+    const t = s.match(/\b(\d{1,2})(?::(\d{2}))?\s?(am|pm)\b/);
+    if (t) out.time = t[1] + (t[2] ? ':' + t[2] : '') + ' ' + t[3].toUpperCase() + (/tomorrow/.test(s) ? ' tomorrow' : '');
+    const d = s.match(/(\d+)\s*days?/);
+    if (d) out.days = +d[1];
+    return out;
+  }
+  renderVals() {
+    const PH = [
+      'near the Orlando convention center, need a squat rack, under $25',
+      'Miami Beach, sauna and showers, 6am tomorrow',
+      'Daytona, powerlifting gym for 3 days'
+    ];
+    const PRICE_ON = "align-self: flex-start; font-size: 18px; font-weight: 700; color: #4ADE80; background: rgba(74,222,128,0.14); padding: 8px 14px; border-radius: 12px", PRICE_OFF = "align-self: flex-start; font-size: 15px; font-weight: 700; color: #FCD34D; background: rgba(252,211,77,0.14); padding: 8px 14px; border-radius: 12px", STATUS_BASE = "flex: none; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 9999px; ", STATUS_OPEN = "color: #4ADE80; background: rgba(74,222,128,0.14)", STATUS_MUTED = "color: #94A3B8; background: rgba(148,163,184,0.16)";
+    // Real data + real NLP (js/smart-search.js): 122 gyms from OpenStreetMap, day-pass prices and
+    // amenities extracted with spaCy/NLTK from each gym's own website (Nomad Lifters pipeline).
+    const NLP = window.DropSetNLP, ALL = window.DROPSET_GYMS || [];
+    const res = NLP.search(this.state.query, ALL, { limit: 3 });
+    const q = res.query;
+    const chips = [];
+    if (q.landmark) chips.push({ type: 'Place', value: q.landmark.name });
+    else if (q.city) chips.push({ type: 'City', value: q.city });
+    q.want.forEach((a) => chips.push({ type: 'Amenity', value: a }));
+    q.styles.forEach((st) => chips.push({ type: 'Style', value: st.split(' /')[0] }));
+    q.avoid.concat(q.avoidStyles.map((st) => st.split(' /')[0])).forEach((a) => chips.push({ type: 'Not', value: a }));
+    if (q.budget !== null) chips.push({ type: 'Budget', value: 'under $' + q.budget });
+    if (q.time !== null) {
+      const hh = Math.floor(q.time), mm = Math.round((q.time - hh) * 60);
+      chips.push({ type: 'Time', value: ((hh % 12) || 12) + (mm ? ':' + String(mm).padStart(2, '0') : '') + (hh >= 12 && hh < 24 ? ' PM' : ' AM') });
+    }
+    if (q.days) chips.push({ type: 'Days', value: q.days + (q.days === 1 ? ' day' : ' days') });
+    if (res.tripCost) chips.push({ type: 'Trip', value: (res.tripCost.cheaper === 'traveler' ? 'Traveler' : 'Pay as you go') + ' saves $' + res.tripCost.savings.toFixed(2) });
+    const p = { city: q.city, landmark: q.landmark ? q.landmark.name : null };
+    const toCard = (r) => {
+      const g = r.gym;
+      const c = NLP.CITIES[g.city];
+      const km = r.distanceKm != null ? r.distanceKm : NLP.km(c.lat, c.lon, g.lat, g.lon);
+      const price = g.dayPass ? g.dayPass.price : null;
+      const tags = (g.amenities || []).slice(0, 4).concat((g.style || []).slice(0, 1).map((st) => st.split(' /')[0])).slice(0, 5);
+      const why = r.why.concat(r.warnings.filter((w) => !/price not listed/.test(w)).slice(0, 1));
+      const open = g.is24h ? true : (q.time !== null ? NLP.openAt(g, q.time) : null);
+      return {
+        name: g.name, city: g.city,
+        area: (g.address || '').split(',')[0] || g.city,
+        dist: (km * 0.621371).toFixed(1),
+        hours: g.is24h ? 'Open 24/7' : (g.hours ? 'Hours: ' + g.hours.replace(/;/g, ' ·') : 'Hours not listed — check before you go'),
+        price: price,
+        tags: tags.length ? tags : ['amenities not listed'],
+        quote: (g.keyPhrases && g.keyPhrases.length) ? g.keyPhrases.slice(0, 3).join(' · ') : 'no website text available',
+        why: why.join(' · ') || ('in ' + g.city),
+        priceLabel: price != null ? (g.dayPass.type && g.dayPass.type !== 'day pass' ? g.dayPass.type.replace(/^./, (x) => x.toUpperCase()) + ' $' : 'Day pass $') + price : (g.noDayPass ? 'No day passes listed' : 'Price not listed — call ahead'),
+        priceStyle: price != null ? PRICE_ON : PRICE_OFF,
+        status: g.is24h ? 'Open 24/7' : (open === true ? 'Open then' : (open === false ? 'Likely closed then' : (g.hours ? 'Hours listed' : 'Hours unknown'))),
+        statusStyle: STATUS_BASE + (open === true ? STATUS_OPEN : STATUS_MUTED),
+        directions: 'https://www.google.com/maps/dir/?api=1&destination=' + g.lat + ',' + g.lon,
+        website: g.website || '',
+        book: () => this.setState({ step: 'sheet', bookGym: g.name, bDate: 'Tomorrow', bTime: '6:00 AM', bPlan: 'payg' })
+      };
+    };
+    const ranked = res.results.map(toCard);
+    this._cards = Object.assign({}, this._cards || {});
+    ranked.forEach((c) => { this._cards[c.name] = c; });
+    const GYMS = Object.values(this._cards).concat(ranked);
+
+    const passes = this.state.passes, avg = this.state.avg;
+    const payg = passes * (avg + 2.99);
+    const trav = 9.99 + passes * avg * 0.85;
+    const fmt = (n) => '$' + n.toFixed(2);
+    const on = 'border-radius: 16px; padding: 20px; background: #1F2937; border: 2px solid #2DD4BF; display: flex; flex-direction: column; gap: 6px';
+    const off = 'border-radius: 16px; padding: 20px; background: #1F2937; border: 2px solid #334155; display: flex; flex-direction: column; gap: 6px';
+    const diff = Math.abs(payg - trav);
+    const verdict = trav < payg
+      ? 'Traveler saves you ' + fmt(diff) + ' a month.'
+      : (payg < trav ? 'Pay as you go saves you ' + fmt(diff) + ' a month.' : 'Both plans cost the same.');
+
+
+    const T = { pillOn: 'background: #2DD4BF; color: #111827; border: 2px solid #2DD4BF', pillOff: 'background: #111827; color: #F1F5F9; border: 2px solid #475569', planOn: 'background: rgba(255,122,31,0.12); color: #F1F5F9; border: 2px solid #FF7A1F', planOff: 'background: #111827; color: #F1F5F9; border: 2px solid #475569' };
+    const bkBase = GYMS.find((x) => x.name === this.state.bookGym) || ranked[0] || { name: 'your gym', city: '', area: '', dist: '0', price: null };
+    const bp = bkBase.price;
+    const plan = this.state.bPlan || 'payg';
+    const pillBase = 'min-height: 44px; padding: 0 16px; border-radius: 9999px; font-size: 14px; font-weight: 600; cursor: pointer; ';
+    const planBase = 'text-align: left; padding: 14px; border-radius: 16px; cursor: pointer; font-family: inherit; ';
+    const mk = (arr, key) => arr.map((lbl) => ({ label: lbl, on: this.state[key] === lbl, style: pillBase + (this.state[key] === lbl ? T.pillOn : T.pillOff), pick: () => this.setState({ [key]: lbl }) }));
+    const fmt2 = (n) => '$' + n.toFixed(2);
+    const totalPay = bp != null ? (plan === 'trav' ? fmt2(bp * 0.85) : fmt2(bp + 2.99)) : (plan === 'trav' ? 'Desk price −15%' : 'Desk price + $2.99');
+    const booking = {
+      sheetOpen: !!this.state.step,
+      showSheet: this.state.step === 'sheet',
+      showPass: this.state.step === 'pass',
+      bk: Object.assign({}, bkBase, { priceLabel: bp != null ? 'Day pass $' + bp : 'Price not listed' }),
+      dates: mk(['Today', 'Tomorrow', 'Fri, Mar 14'], 'bDate'),
+      times: mk(['5:30 AM', '6:00 AM', '12:00 PM', '6:30 PM'], 'bTime'),
+      plans: [
+        { id: 'payg', title: 'Pay as you go', detail: (bp != null ? '$' + bp + ' pass' : 'Desk price') + ' + $2.99 booking fee' },
+        { id: 'trav', title: 'Traveler', detail: '15% off, no booking fee · $9.99/mo' }
+      ].map((x) => Object.assign(x, { on: plan === x.id, style: planBase + (plan === x.id ? T.planOn : T.planOff), pick: () => this.setState({ bPlan: x.id }) })),
+      total: totalPay,
+      bDate: this.state.bDate,
+      bTime: this.state.bTime,
+      passId: '#DS-' + (1000 + bkBase.name.length * 137 % 9000),
+      close: () => this.setState({ step: null }),
+      confirm: () => this.setState({ step: 'pass' })
+    };
+    return Object.assign(booking, {
+      query: this.state.query,
+      placeholder: PH[this.state.ph],
+      onQuery: (e) => this.setState({ query: e.target.value }),
+      onSubmit: (e) => { e.preventDefault(); const r = document.querySelector('#smart-search [aria-live]') || document.getElementById('smart-search'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+      chips: chips,
+      noChips: chips.length === 0,
+      results: ranked,
+      resultLabel: 'Top ' + ranked.length + ' of ' + ALL.filter((g) => !p.city || g.city === p.city).length + ' real gyms ' + (p.city ? 'in ' + p.city : 'across Miami, Orlando & Daytona Beach') + ', best match first',
+      passes: passes,
+      avg: avg,
+      onPasses: (e) => this.setState({ passes: +e.target.value }),
+      onAvg: (e) => this.setState({ avg: +e.target.value }),
+      paygCost: fmt(payg),
+      travCost: fmt(trav),
+      paygBox: payg <= trav ? on : off,
+      travBox: trav < payg ? on : off,
+      verdict: verdict
+    });
+  }
+}
+</script>
+
+
+</body></html>
