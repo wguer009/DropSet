@@ -4,7 +4,7 @@
 
 CAI2300C Introduction to NLP, Module 4: customer profile → Claude Design → Claude Code → GitHub → Netlify → an NLP feature.
 
-- **Live site:** _add the Netlify URL after deploying_
+- **Live site:** https://dropset-gym.netlify.app
 - **Pricing (option C):** pay as you go (gym's day-pass price + $2.99 booking fee) or the Traveler membership ($9.99/month, no fees, 15% off every pass)
 
 ## How it was built
